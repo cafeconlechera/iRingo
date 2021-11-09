@@ -10,14 +10,22 @@ if (typeof $argument != "undefined") {
 };
 
 const url = $request.url;
-var body = $response.body;
 
 const path1 = "/pep/gcc";
 
 if (url.indexOf(path1) != -1) {
-    let obj = body; 
-        obj = GeoCountryCode;
-    body = obj;
+    var today = new Date();
+    var UTCstring = today.toUTCString();
+    var response = {
+        status: 200,
+        headers: {
+            'Content-Type': 'text/html',
+            'Date': UTCstring,
+            'Connection': 'keep-alive',
+            'Content-Encoding': 'identity'
+        },
+        body: GeoCountryCode,
+    }
 };
 
-$done({body});
+$done({response});
