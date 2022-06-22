@@ -1,7 +1,7 @@
 /*
 README:https://github.com/VirgilClyne/iRingo
 */
-const $ = new Env("TestFlight v1.2.1-request");
+const $ = new Env("TestFlight v1.3.0-request-beta");
 const URL = new URLs();
 const DataBase = {
 	"Location":{
@@ -47,18 +47,12 @@ const DataBase = {
 			case "v1/session/authenticate":
 				let authenticate = JSON.parse($request.body);
 				if (Settings.CountryCode !== "AUTO") authenticate.storeFrontIdentifier = authenticate.storeFrontIdentifier.replace(/\d{6}/, Configs.Storefront[Settings.CountryCode]);
-				if (Settings.storeCookies) { // 保存Cookies
-					$.log(`🚧 ${$.name}, storeCookies`, "");
-					if (Object.keys(Caches).length !== 0) { // Caches非空
-						$.log(`🚧 ${$.name}, Caches非空`, "");
-						if (authenticate.dsId !== Caches?.dsId) { // DS ID不相等，覆盖iTunes Store Cookie
-							$.log(`🚧 ${$.name}, DS ID不相等，覆盖iTunes Store Cookie`, "");
-							authenticate.dsId = Caches.dsId;
-							authenticate.storeCookies = Caches.storeCookies;
-						} else $.setjson(authenticate, "@iRingo.TestFlight.Caches"); // DS ID相等
-					} else $.setjson(authenticate, "@iRingo.TestFlight.Caches"); // Caches空
-				}
 				$request.body = JSON.stringify(authenticate);
+				break;
+			case "v1/devices":
+			case "v1/devices/apns":
+			case "v1/devices/add":
+			case "v1/devices/remove":
 				break;
 			default:
 				if (/\/apps$/i.test(url.path)) $.log(`🚧 ${$.name}, /app`, "");
@@ -70,13 +64,31 @@ const DataBase = {
 					$request.body = JSON.stringify(install);
 				} else $.log(`🚧 ${$.name}, unknown`, "");
 				break;
-		}
+		};
+
+		if (Settings.storeCookies) { // 保存Cookies
+			$.log(`🚧 ${$.name}, storeCookies`, "");
+			if (Object.keys(Caches).length !== 0) { // Caches非空
+				$.log(`🚧 ${$.name}, Caches非空`, "");
+				if (Caches?.data) { // data存在`
+					$.log(`🚧 ${$.name}, data存在`, "");
+					if (/\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\//i.test(url.path)) {// UUID 存在
+						$.log(`🚧 ${$.name}, UUID 存在`, "");
+						url.path = url.path.replace(/\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\//, `/${Caches.data.accountId}/`);
+					}
+					if ($request?.headers?.["X-Session-Id"]) {// "X-Session-Id"存在
+						$.log(`🚧 ${$.name}, "X-Session-Id"存在`, "");
+						$request.headers["X-Session-Id"] = Caches.data.sessionId;
+					}
+				}
+			};
+		};
 		$request.url = URL.stringify(url);
 	}
 })()
 	.catch((e) => $.logErr(e))
 	.finally(() => {
-		if ($.isQuanX()) $.done({ body: $request.body })
+		if ($.isQuanX()) $.done({  url: $request.url, headers: $request.headers, body: $request.body })
 		else $.done($request)
 	})
 
