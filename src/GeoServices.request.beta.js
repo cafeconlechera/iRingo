@@ -2,12 +2,9 @@ import _ from './ENV/Lodash.mjs'
 import $Storage from './ENV/$Storage.mjs'
 import ENV from "./ENV/ENV.mjs";
 import URI from "./URI/URI.mjs";
-import XML from "./XML/XML.mjs";
 
 import Database from "./database/index.mjs";
 import setENV from "./function/setENV.mjs";
-
-import { WireType, UnknownFieldHandler, reflectionMergePartial, MESSAGE_TYPE, MessageType, BinaryReader, isJsonObject, typeofJsonValue, jsonWriteOptions } from "../node_modules/@protobuf-ts/runtime/build/es2015/index.js";
 
 const $ = new ENV(" iRingo: 📍 GeoServices.framework v3.0.1(4) request.beta");
 
