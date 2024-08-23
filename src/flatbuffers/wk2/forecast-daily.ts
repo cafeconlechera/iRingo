@@ -4,7 +4,7 @@
 
 import * as flatbuffers from 'flatbuffers';
 
-import { Day } from '../wk2/day.js';
+import { DayWeatherConditions } from '../wk2/day-weather-conditions.js';
 import { Metadata } from '../wk2/metadata.js';
 
 
@@ -31,9 +31,9 @@ metadata(obj?:Metadata):Metadata|null {
   return offset ? (obj || new Metadata()).__init(this.bb!.__indirect(this.bb_pos + offset), this.bb!) : null;
 }
 
-days(index: number, obj?:Day):Day|null {
+days(index: number, obj?:DayWeatherConditions):DayWeatherConditions|null {
   const offset = this.bb!.__offset(this.bb_pos, 6);
-  return offset ? (obj || new Day()).__init(this.bb!.__indirect(this.bb!.__vector(this.bb_pos + offset) + index * 4), this.bb!) : null;
+  return offset ? (obj || new DayWeatherConditions()).__init(this.bb!.__indirect(this.bb!.__vector(this.bb_pos + offset) + index * 4), this.bb!) : null;
 }
 
 daysLength():number {

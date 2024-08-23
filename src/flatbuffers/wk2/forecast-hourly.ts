@@ -4,7 +4,7 @@
 
 import * as flatbuffers from 'flatbuffers';
 
-import { Hour } from '../wk2/hour.js';
+import { HourWeatherConditions } from '../wk2/hour-weather-conditions.js';
 import { Metadata } from '../wk2/metadata.js';
 
 
@@ -31,9 +31,9 @@ metadata(obj?:Metadata):Metadata|null {
   return offset ? (obj || new Metadata()).__init(this.bb!.__indirect(this.bb_pos + offset), this.bb!) : null;
 }
 
-hours(index: number, obj?:Hour):Hour|null {
+hours(index: number, obj?:HourWeatherConditions):HourWeatherConditions|null {
   const offset = this.bb!.__offset(this.bb_pos, 6);
-  return offset ? (obj || new Hour()).__init(this.bb!.__indirect(this.bb!.__vector(this.bb_pos + offset) + index * 4), this.bb!) : null;
+  return offset ? (obj || new HourWeatherConditions()).__init(this.bb!.__indirect(this.bb!.__vector(this.bb_pos + offset) + index * 4), this.bb!) : null;
 }
 
 hoursLength():number {

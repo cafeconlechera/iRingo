@@ -223,7 +223,7 @@ temperatureApparent():number {
   return offset ? this.bb!.readFloat32(this.bb_pos + offset) : 0.0;
 }
 
-temperatureUnknown():number {
+unknown34():number {
   const offset = this.bb!.__offset(this.bb_pos, 70);
   return offset ? this.bb!.readFloat32(this.bb_pos + offset) : 0.0;
 }
@@ -466,8 +466,8 @@ static addTemperatureApparent(builder:flatbuffers.Builder, temperatureApparent:n
   builder.addFieldFloat32(32, temperatureApparent, 0.0);
 }
 
-static addTemperatureUnknown(builder:flatbuffers.Builder, temperatureUnknown:number) {
-  builder.addFieldFloat32(33, temperatureUnknown, 0.0);
+static addUnknown34(builder:flatbuffers.Builder, unknown34:number) {
+  builder.addFieldFloat32(33, unknown34, 0.0);
 }
 
 static addTemperatureDewPoint(builder:flatbuffers.Builder, temperatureDewPoint:number) {
@@ -499,7 +499,7 @@ static endCurrentWeather(builder:flatbuffers.Builder):flatbuffers.Offset {
   return offset;
 }
 
-static createCurrentWeather(builder:flatbuffers.Builder, metadataOffset:flatbuffers.Offset, asOf:number, cloudCover:number, cloudCoverLowAltPct:number, cloudCoverMidAltPct:number, cloudCoverHighAltPct:number, conditionCode:ConditionCode, daylight:boolean, humidity:number, perceivedPrecipitationIntensity:number, precipitationAmount1h:number, precipitationAmount6h:number, precipitationAmount24h:number, precipitationAmountNext1h:number, precipitationAmountNext6h:number, precipitationAmountNext24h:number, precipitationAmountNext1hByTypeOffset:flatbuffers.Offset, precipitationAmountNext6hByTypeOffset:flatbuffers.Offset, precipitationAmountNext24hByTypeOffset:flatbuffers.Offset, precipitationAmountPrevious1hByTypeOffset:flatbuffers.Offset, precipitationAmountPrevious6hByTypeOffset:flatbuffers.Offset, precipitationAmountPrevious24hByTypeOffset:flatbuffers.Offset, precipitationIntensity:number, pressure:number, pressureTrend:PressureTrend, snowfallAmount1h:number, snowfallAmount6h:number, snowfallAmount24h:number, snowfallAmountNext1h:number, snowfallAmountNext6h:number, snowfallAmountNext24h:number, temperature:number, temperatureApparent:number, temperatureUnknown:number, temperatureDewPoint:number, uvIndex:number, visibility:number, windDirection:number, windGust:number, windSpeed:number):flatbuffers.Offset {
+static createCurrentWeather(builder:flatbuffers.Builder, metadataOffset:flatbuffers.Offset, asOf:number, cloudCover:number, cloudCoverLowAltPct:number, cloudCoverMidAltPct:number, cloudCoverHighAltPct:number, conditionCode:ConditionCode, daylight:boolean, humidity:number, perceivedPrecipitationIntensity:number, precipitationAmount1h:number, precipitationAmount6h:number, precipitationAmount24h:number, precipitationAmountNext1h:number, precipitationAmountNext6h:number, precipitationAmountNext24h:number, precipitationAmountNext1hByTypeOffset:flatbuffers.Offset, precipitationAmountNext6hByTypeOffset:flatbuffers.Offset, precipitationAmountNext24hByTypeOffset:flatbuffers.Offset, precipitationAmountPrevious1hByTypeOffset:flatbuffers.Offset, precipitationAmountPrevious6hByTypeOffset:flatbuffers.Offset, precipitationAmountPrevious24hByTypeOffset:flatbuffers.Offset, precipitationIntensity:number, pressure:number, pressureTrend:PressureTrend, snowfallAmount1h:number, snowfallAmount6h:number, snowfallAmount24h:number, snowfallAmountNext1h:number, snowfallAmountNext6h:number, snowfallAmountNext24h:number, temperature:number, temperatureApparent:number, unknown34:number, temperatureDewPoint:number, uvIndex:number, visibility:number, windDirection:number, windGust:number, windSpeed:number):flatbuffers.Offset {
   CurrentWeather.startCurrentWeather(builder);
   CurrentWeather.addMetadata(builder, metadataOffset);
   CurrentWeather.addAsOf(builder, asOf);
@@ -534,7 +534,7 @@ static createCurrentWeather(builder:flatbuffers.Builder, metadataOffset:flatbuff
   CurrentWeather.addSnowfallAmountNext24h(builder, snowfallAmountNext24h);
   CurrentWeather.addTemperature(builder, temperature);
   CurrentWeather.addTemperatureApparent(builder, temperatureApparent);
-  CurrentWeather.addTemperatureUnknown(builder, temperatureUnknown);
+  CurrentWeather.addUnknown34(builder, unknown34);
   CurrentWeather.addTemperatureDewPoint(builder, temperatureDewPoint);
   CurrentWeather.addUvIndex(builder, uvIndex);
   CurrentWeather.addVisibility(builder, visibility);

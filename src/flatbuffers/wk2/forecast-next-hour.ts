@@ -5,9 +5,9 @@
 import * as flatbuffers from 'flatbuffers';
 
 import { Condition } from '../wk2/condition.js';
+import { ForecastMinute } from '../wk2/forecast-minute.js';
+import { ForecastPeriodSummary } from '../wk2/forecast-period-summary.js';
 import { Metadata } from '../wk2/metadata.js';
-import { Minute } from '../wk2/minute.js';
-import { Summary } from '../wk2/summary.js';
 
 
 export class ForecastNextHour {
@@ -43,9 +43,9 @@ conditionLength():number {
   return offset ? this.bb!.__vector_len(this.bb_pos + offset) : 0;
 }
 
-summary(index: number, obj?:Summary):Summary|null {
+summary(index: number, obj?:ForecastPeriodSummary):ForecastPeriodSummary|null {
   const offset = this.bb!.__offset(this.bb_pos, 8);
-  return offset ? (obj || new Summary()).__init(this.bb!.__indirect(this.bb!.__vector(this.bb_pos + offset) + index * 4), this.bb!) : null;
+  return offset ? (obj || new ForecastPeriodSummary()).__init(this.bb!.__indirect(this.bb!.__vector(this.bb_pos + offset) + index * 4), this.bb!) : null;
 }
 
 summaryLength():number {
@@ -63,9 +63,9 @@ forecastEnd():number {
   return offset ? this.bb!.readUint32(this.bb_pos + offset) : 0;
 }
 
-minutes(index: number, obj?:Minute):Minute|null {
+minutes(index: number, obj?:ForecastMinute):ForecastMinute|null {
   const offset = this.bb!.__offset(this.bb_pos, 14);
-  return offset ? (obj || new Minute()).__init(this.bb!.__indirect(this.bb!.__vector(this.bb_pos + offset) + index * 4), this.bb!) : null;
+  return offset ? (obj || new ForecastMinute()).__init(this.bb!.__indirect(this.bb!.__vector(this.bb_pos + offset) + index * 4), this.bb!) : null;
 }
 
 minutesLength():number {

@@ -4,8 +4,8 @@
 
 import * as flatbuffers from 'flatbuffers';
 
-import { Alert } from '../wk2/alert.js';
 import { Metadata } from '../wk2/metadata.js';
+import { WeatherAlertSummary } from '../wk2/weather-alert-summary.js';
 
 
 export class WeatherAlert {
@@ -38,9 +38,9 @@ detailsUrl(optionalEncoding?:any):string|Uint8Array|null {
   return offset ? this.bb!.__string(this.bb_pos + offset, optionalEncoding) : null;
 }
 
-alerts(index: number, obj?:Alert):Alert|null {
+alerts(index: number, obj?:WeatherAlertSummary):WeatherAlertSummary|null {
   const offset = this.bb!.__offset(this.bb_pos, 8);
-  return offset ? (obj || new Alert()).__init(this.bb!.__indirect(this.bb!.__vector(this.bb_pos + offset) + index * 4), this.bb!) : null;
+  return offset ? (obj || new WeatherAlertSummary()).__init(this.bb!.__indirect(this.bb!.__vector(this.bb_pos + offset) + index * 4), this.bb!) : null;
 }
 
 alertsLength():number {
