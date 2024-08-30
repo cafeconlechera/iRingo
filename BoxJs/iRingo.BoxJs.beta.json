@@ -94,10 +94,8 @@
 			"id": "iRingo.WeatherKit.beta",
 			"name": "🌤 天气服务 β",
 			"descs_html": [
-				"请参照<a href=\"https://github.com/VirgilClyne/iRingo/wiki/🌤-天气\">🌤 天气</a>的使用说明进行配置",
-				"填写完成后别忘点击此页面底端右下角的\"保存\"。",
-				"查询速度:\"私有API+城市\" > \"私有API+观测站\" > \"公共API+观测站\"",
-				"定位精度:\"观测站\" > \"城市\""
+				"请参照<a href=\"https://github.com/VirgilClyne/iRingo/wiki/🌤-天气服务\">🌤 天气服务</a>的使用说明进行配置",
+				"填写完成后别忘点击此页面底端右下角的\"保存\"。"
 			],
 			"keys": [
 				"@iRingo.WeatherKit.Settings",
@@ -159,7 +157,7 @@
 				},
 				{
 					"id": "@iRingo.WeatherKit.Settings.AQI.ReplaceProviders",
-					"name": "[空气质量]需要替换的标准",
+					"name": "[空气质量]需要替换的供应商",
 					"val": [
 						"QWeather"
 					],
